@@ -1,11 +1,11 @@
-require './Users'
+class Buyer
+  def get_buyers(data)
+    @data = data
 
-class Buyer < Users
-  def self.get_buyers
-    @all_users = Users.get_all_users
+    buyers = @data.select { |elem| elem.role === 'buyer'  }
 
-    print @all_users
+    print "\nlist of buyers -\n"
+    print "#{buyers}\n"
   end
 end
 
-Buyer.get_buyers

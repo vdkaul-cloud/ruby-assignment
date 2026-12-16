@@ -1,4 +1,6 @@
 require 'date'
+require_relative './Buyer'
+require_relative './Seller'
 
 class Users
 
@@ -25,70 +27,66 @@ class Users
 
   def self.get_user
     @@users.each do |u| 
-      # puts u
       @user = Users.new(u)
       @@users_array.push(@user)
     end
-    print @@users_array
-
-    get_all_users
+    print "\narray of all users -\n#{@@users_array}\n\n"
   end
 
-  def self.get_all_users
-    @@users_array
-  end 
+  def self.send_data
+    buyer_data = Buyer.new
+    buyer_data.get_buyers(@@users_array)
+
+    seller_data = Seller.new
+    seller_data.get_sellers(@@users_array)
+  end
 
   def self.get_user_details
     get_user
 
     @@users_array.each do |elem|
-      puts
-      puts "first name: #{elem.first_name}\nlast name: #{elem.last_name}\nuser date of birth: #{elem.date_of_birth}\naddress: #{elem.address}\nuser role: #{elem.role}"
+      print "first name: #{elem.first_name}\nlast name: #{elem.last_name}\nuser date of birth: #{elem.date_of_birth}\naddress: #{elem.address}\nuser role: #{elem.role}\n\n"
     end
   end
 
   def self.get_buyer_fullname
-    puts
-    puts "full names of buyers-"
+    print "full names of buyers-\n"
     @@users_array.each do |elem|
       if elem.role === 'buyer'
         result = "#{elem.first_name} #{elem.last_name}"
-        puts "Full name of user: #{result}"
+        print "Full name of user: #{result}\n"
       end
     end
   end
 
   def self.get_user_fullname
-    puts
-    puts "full names of users-"
+    print "\nfull names of users-\n"
     @@users_array.each do |elem|
         result = "#{elem.first_name} #{elem.last_name}"
-        puts "Full name of user: #{result}"
+        print "Full name of user: #{result}\n"
     end
   end
 
   def self.calculate_age
     present_date = Date.today
-    puts 
-    puts "ages of users - "
+    print "ages of users - \n"
 
     @@users_array.each do |elem| 
       birth_date = Date.strptime(elem.date_of_birth.gsub(/\s+/, ""), "%d-%m-%Y")
       age = present_date.year - birth_date.year
       
-      puts "age - #{age}"
+      print "age - #{age}\n"
     end
   end
 
   def self.find_name(name)
-    puts
     selected_users = @@users_array.select { |elem| elem.first_name === name }
 
     if(selected_users.length === 0) 
-      puts "user not found"
+      print "user not found\n"
     else
-      puts "users with name #{name} - "
-      p selected_users
+      print "\nusers with name #{name} - \n"
+      p selected_users 
     end
   end
 
