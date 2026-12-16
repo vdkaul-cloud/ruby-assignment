@@ -45,8 +45,7 @@ class Product
     get_product
 
     @@products_array.each do |elem|
-      puts
-      puts "product name: #{elem.name}\nproduct seller: #{elem.seller}\nproduct price: #{elem.price}\nproduct category: #{elem.category}"
+      print "product name: #{elem.name}\nproduct seller: #{elem.seller}\nproduct price: #{elem.price}\nproduct category: #{elem.category}\n\n"
     end
   end
-end
+end 
