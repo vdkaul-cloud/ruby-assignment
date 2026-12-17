@@ -39,6 +39,8 @@ class Product
       @product = Product.new(p)
       @@products_array.push(@product)
     end
+
+    print "\n#{@@products_array}\n\n"
   end
 
   def self.get_product_details

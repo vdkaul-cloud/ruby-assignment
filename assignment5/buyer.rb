@@ -1,4 +1,6 @@
-class Buyer
+require_relative './user'
+
+class Buyer < User
   def get_buyers(data)
     @data = data
 
