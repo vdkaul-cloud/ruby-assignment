@@ -1,8 +1,8 @@
 require 'date'
-require_relative './Buyer'
-require_relative './Seller'
+require_relative './buyer'
+require_relative './seller'
 
-class Users
+class User
 
   attr_accessor :first_name, :last_name, :role, :date_of_birth, :address
 
@@ -69,21 +69,31 @@ class Users
 
   def self.calculate_age
     present_date = Date.today
-    print "ages of users - \n"
+    print "\nages of users - \n"
 
     @@users_array.each do |elem| 
+      if !elem.date_of_birth 
+        raise "Date of birth not present"
+      end
+
+      
       birth_date = Date.strptime(elem.date_of_birth.gsub(/\s+/, ""), "%d-%m-%Y")
+
+      if birth_date > present_date 
+        raise "Invalid date of birth!"
+      end
+
       age = present_date.year - birth_date.year
       
       print "age - #{age}\n"
-    end
+    end 
   end
 
   def self.find_name(name)
     selected_users = @@users_array.select { |elem| elem.first_name === name }
 
     if(selected_users.length === 0) 
-      print "user not found\n"
+      print "\nno user found with name #{name}\n"
     else
       print "\nusers with name #{name} - \n"
       p selected_users 
